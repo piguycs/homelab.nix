@@ -5,6 +5,6 @@
   };
 
   config.homelab = {
-    domain = "home.piguy.nl";
+    domain = "oven.piguy.nl";
   };
 }
