@@ -14,8 +14,13 @@ in
       nixos.networking
       nixos.locale
       nixos.admin-access
+
+      nixos.kanidm
+
       ./_hardware.nix
     ];
+
+    homelab.kanidm.version = "1.12";
 
     networking.hostName = "sheena-01";
 
