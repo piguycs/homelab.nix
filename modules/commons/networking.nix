@@ -1,5 +1,5 @@
 {
-  flake.modules.nixos.networking = {
+  flake.modules.nixos.networking = { config, ... }: {
 
     networking = {
       networkmanager.enable = false;
@@ -7,6 +7,14 @@
       # hand control over to systemd-networkd
       useNetworkd = true;
       useDHCP = false;
+
+      nftables.enable = true;
+
+      firewall = {
+        enable = true;
+
+        trustedInterfaces = [ config.services.tailscale.interfaceName ];
+      };
     };
 
     systemd.network = {
@@ -31,5 +39,11 @@
 
     services.resolved.enable = true;
 
+    services.tailscale = {
+      enable = true;
+      openFirewall = true;
+    };
+
+    systemd.services.tailscaled.environment.TS_DEBUG_FIREWALL_MODE = "nftables";
   };
 }
