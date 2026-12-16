@@ -19,6 +19,7 @@ in
 
       nixos.newt
       nixos.kanidm
+      nixos.forgejo
 
       ./_hardware.nix
     ];
