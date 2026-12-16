@@ -25,8 +25,6 @@ in
 
     sops.defaultSopsFile = ./secrets.yaml;
 
-    homelab.kanidm.version = "1.12";
-
     networking.hostName = "sheena-01";
 
     system.stateVersion = "26.05"; # DO NOT CHANGE

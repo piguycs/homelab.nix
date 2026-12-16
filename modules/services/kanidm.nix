@@ -1,29 +1,51 @@
 {
-  flake.modules.nixos.kanidm = { config, lib, pkgs, ... }:
-  let
-    cfg = config.homelab.kanidm;
-    attrName = "kanidm_" + lib.replaceStrings [ "." ] [ "_" ] cfg.version;
-  in
+  flake.modules.nixos.kanidm = { pkgs, ... }:
   {
+    config = {
+      services.kanidm = {
+        package = pkgs.kanidm_1_12;
 
-    options.homelab.kanidm.version = lib.mkOption {
-      type = lib.types.strMatching "[0-9]+\\.[0-9]+";
-      example = "1.12";
-      description = ''
-        Version of Kanidm to use on a host. It must be upgraded gradually, one
-        minor version at a time.
-      '';
-    };
+        server = {
+          enable = true;
+          settings = {
+            domain = "auth.piguy.nl";
+            origin = "https://auth.piguy.nl";
 
-    config.services.kanidm = {
-      package = 
-        pkgs.${attrName}
-          or (throw "homelab.kanidm.version = \"${cfg.version}\": pkgs.${attrName} does not exist.");
+            bindaddress = "127.0.0.1:8443";
 
-      # dont enable this yet
-      #server = {
-      #  enable = true;
-      #};
+            tls_chain = "/var/lib/kanidm-tls/cert.pem";
+            tls_key = "/var/lib/kanidm-tls/key.pem";
+
+            # Local tunnels with the correct headers should be allowed to
+            # forward traffic. This helps when we put kanidm behind Pangolin
+            http_client_address_info.x-forward-for = [ "127.0.0.1" ];
+          };
+        };
+      };
+
+      # Self-sign a certificate for the traefik->kanidm hop. This is because
+      # our intended deployment is behind Pangolin+Newt, where Pangolin handles
+      # the SSL certificates for us.
+      systemd.services.kanidm-tls = {
+        wantedBy = [ "kanidm.service" ];
+        before = [ "kanidm.service" ];
+
+        serviceConfig = {
+          Type = "oneshot";
+          StateDirectory = "kanidm-tls";
+          StateDirectoryMode = "0750";
+          Group = "kanidm";
+        };
+
+        path = [ pkgs.openssl ];
+
+        script = ''
+          cd /var/lib/kanidm-tls
+          [ -e key.pem ] || openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 \
+            -nodes -days 3650 -subj "/CN=auth.piguy.nl" -keyout key.pem -out cert.pem
+          chmod 0640 key.pem cert.pem
+        '';
+      };
     };
   };
 }
