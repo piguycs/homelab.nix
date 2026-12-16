@@ -3,8 +3,7 @@ let
   inherit (config.homelab) pangolin;
 in
 {
-  flake.modules.nixos.newt = { config, ... }:
-  {
+  flake.modules.nixos.newt = { config, ... }: {
     sops = {
       secrets = {
         newt_id = { };
