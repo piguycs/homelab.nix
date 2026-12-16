@@ -40,5 +40,16 @@ in
         actions.ENABLED = false;
       };
     };
+
+    services.anubis.instances.forgejo = {
+      settings = {
+        BIND_NETWORK = "tcp";
+        BIND = "127.0.0.1:8923";
+        TARGET = "http://127.0.0.1:3000";
+
+        OG_PASSTHROUGH = true;
+        SERVE_ROBOTS_TXT = true;
+      };
+    };
   };
 }
