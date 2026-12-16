@@ -1,8 +1,9 @@
+{ config, ... }:
+let
+  inherit (config.homelab) pangolin;
+in
 {
-  flake.modules.nixos.newt = { config, lib, pkgs, ... }:
-  let
-    inherit (config.homelab) pangolin;
-  in
+  flake.modules.nixos.newt = { config, ... }:
   {
     sops = {
       secrets = {
