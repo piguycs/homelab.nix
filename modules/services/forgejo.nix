@@ -49,6 +49,8 @@ in
 
         OG_PASSTHROUGH = true;
         SERVE_ROBOTS_TXT = true;
+
+        DIFFICULTY = 5;
       };
     };
   };
