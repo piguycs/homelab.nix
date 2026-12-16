@@ -32,7 +32,17 @@ in
           SSH_LISTEN_PORT = forgejo.ssh.port;
         };
 
-        service.DISABLE_REGISTRATION = true;
+        service = {
+          DISABLE_REGISTRATION = false;
+          ALLOW_ONLY_EXTERNAL_REGISTRATION = true;
+        };
+
+        oauth2_client = {
+          ENABLE_AUTO_REGISTRATION = true;
+          USERNAME = "nickname";
+          ACCOUNT_LINKING = "login";
+        };
+
         session.COOKIE_SECURE = true;
 
         # Action runners will probably be set up on a k3s cluster, so this
