@@ -15,10 +15,15 @@ in
       nixos.locale
       nixos.admin-access
 
+      nixos.secrets
+
+      nixos.newt
       nixos.kanidm
 
       ./_hardware.nix
     ];
+
+    sops.defaultSopsFile = ./secrets.yaml;
 
     homelab.kanidm.version = "1.12";
 

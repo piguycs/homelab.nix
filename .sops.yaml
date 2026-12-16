@@ -1,0 +1,7 @@
+keys:
+  - &kunal age18hh7uq0lf8736vcckckdxtz5s89fst6w3ksa5n50lwuqgzcmescsjt4gx9
+  - &sheena-01 age1wzyme9qw5w9p7prjnc2sqfez9rf4uut4ucd5zzauy6t8ks0alfcsajj2ea
+creation_rules:
+  - path_regex: modules/hosts/sheena-01/secrets\.yaml$
+    key_groups:
+      - age: [*kunal, *sheena-01]
