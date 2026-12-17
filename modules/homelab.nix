@@ -29,7 +29,7 @@
     pangolin.domain = "pangolin.${config.homelab.domain}";
 
     forgejo = {
-      domain = "git.${config.homelab.domain}";
+      domain = "git.piguy.nl";
 
       # SSH access via tailscale, will replace it with TCP forwarding from
       # Pangolin in a future update to the infra.
